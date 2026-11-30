@@ -1,0 +1,36 @@
+{
+  "name": "playwright-api-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:playwright:sso": "npx playwright test testcases/sso",
+    "test:playwright:uso": "npx playwright test testcases/uso",
+    "test:playwright:promotion": "npx playwright test testcases/promotion",
+    "test:playwright:promotion:azp-14773-validation": "npx playwright test testcases/promotion/AZP-14773_process_s3_file_Import_create_update/Validation",
+    "test:playwright:promotion:azp-14773-import-lotuss": "npx playwright test testcases/promotion/AZP-14773_process_s3_file_Import_create_update/import_lotuss_promotion",
+    "test:playwright:promotion:azp-14773-create-multiple": "npx playwright test testcases/promotion/AZP-14773_process_s3_file_Import_create_update/create_multiple_promotion",
+    "test:playwright:promotion:azp-14773-update-multiple": "npx playwright test testcases/promotion/AZP-14773_process_s3_file_Import_create_update/update_multiple_promotion",
+    "test:playwright:promotion:azp-14773": "npx playwright test testcases/promotion/AZP-14773_process_s3_file_Import_create_update/Validation testcases/promotion/AZP-14773_process_s3_file_Import_create_update/import_lotuss_promotion",
+    "test:playwright:promotion-query-badge": "npx playwright test testcases/promotion/query_products_badge.spec.js",
+    "test:playwright:company": "npx playwright test testcases/company",
+    "test:playwright:company-store": "npx playwright test testcases/company/company-merge-store-batch.spec.js",
+    "test:playwright:company-check-stock": "npx playwright test testcases/company/company-check-stock-seller-4.spec.js",
+    "test:playwright:company-check-stock-seller-4": "npx playwright test testcases/company/company-check-stock-seller-4.spec.js",
+    "test:playwright:company-check-stock-seller-5": "npx playwright test testcases/company/company-check-stock-seller-5.spec.js",
+    "test:playwright:company-check-stock-seller-2": "npx playwright test testcases/company/company-check-stock-seller-2.spec.js",
+    "test:playwright:company-check-stock-seller-3": "npx playwright test testcases/company/company-check-stock-seller-3.spec.js",
+    "test:playwright:company-register-store-batch": "npx playwright test testcases/company/company-register-store-batch.spec.js",
+    "test:playwright:company-increase-qty": "npx playwright test testcases/company/company-increase-qty.spec.js",
+    "test:playwright:company-decrease-qty": "npx playwright test testcases/company/company-decrease-qty.spec.js",
+    "test:playwright:company-get-stores": "npx playwright test testcases/company/company-get-stores.spec.js",
+    "test:playwright:company-get-store-product-code": "npx playwright test testcases/company/company-get-store-product-code.spec.js",
+    "test:playwright:company-get-store-product-id": "npx playwright test testcases/company/company-get-store-product-id.spec.js",
+    "test:playwright:company-get-product-detail": "npx playwright test testcases/company/company-get-product-detail.spec.js",
+    "test:playwright:company-update-store": "npx playwright test testcases/company/company-update-store.spec.js",
+    "test": "npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.35.0",
+    "playwright": "^1.35.0"
+  }
+}

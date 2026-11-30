@@ -1,0 +1,29 @@
+﻿rms_id,name,description,from_date,to_date,conditions_serialized,actions_serialized,simple_action,message_to_display,import_behaviour,products,categories,website_ids,discount_amount,discount_step,promo_skus,y_discount,quantity_or_money,quantity_type,before_or_after,customer_tier,group_id
+8268527,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-31-2026,06-31-2026,,,slab_price_amount_off,ส่วนลด,1,"36692, 57983, 39667",,hyper,6,8,,,quantity,1,,,24074602
+8268528,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,2026-11-20,2026-11-25,,,slab_price_percent_off,ส่วนลด,1,"39667, 57983",,hyper,5,4,,,quantity,1,,,24074603
+8268529,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,11-05-2026,05-05-2026,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983",,hyper,5,4,,,quantity,1,,,24074604
+8268530,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,price_off_percent,ส่วนลด,1,"39667",,hyper,5,4,,,quantity,1,,,24074605
+8268531,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,price_amount,ส่วนลด,1,"36692, 57983, 39667",,hyper,5,4,,,quantity,1,,,24074606
+8268532,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,06-11-2026,,,slab_price_amount_off,ส่วนลด,1,"39667, 57983",,go_fresh,6,8,,,quantity,1,,,24074607
+8268533,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,06-11-2026,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983, 39667",,go_fresh,5,4,,,quantity,1,,,24074608
+rms_42,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,06-11-2026,,,slab_price_amount_off,ส่วนลด,1,,,hyper,6,8,,,quantity,1,,,24074619
+8268543,0,0,5/11/2026 10:30,5/11/2026 10:30,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983",,hyper,5,4,,,quantity,1,,,24074620
+8268544,,,05-11-2026,05-11-2026,,,%,ส่วนลด,1,"36692, 57983",,hyper,6,8,,,quantity,1,,,24074621
+8268545,,,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,2,"36692, 57983",,hyper,6,8,,,quantity,1,,,24074622
+8268546,,,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,2026001,,hyper,6,8,,,quantity,1,,,24074623
+8268547,,,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"36692, 57983",,93,6,8,,,quantity,1,,,24074624
+8268548,,,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"36692, 57983",,hyper,one,8,,,quantity,1,,,24074625
+8268549,,,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"36692, 57983",,hyper,6,two,,,quantity,1,,,24074625
+8268551,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,05-11-2026,"{""type"":""Magento\\SalesRule\\Model\\Rule\\Condition\\Combine"",""attribute"":null,""operator"":null,""value"":""1"",""is_value_processed"":null,""aggregator"":""all"",""conditions"":[{""type"":""Magento\\SalesRule\\Model\\Rule\\Condition\\Product\\Found"",""attribute"":null,""operator"":null,""value"":""1"",""is_value_processed"":null,""aggregator"":""all"",""conditions"":[{""type"":""Magento\\SalesRule\\Model\\Rule\\Condition\\Product"",""attribute"":""sku"",""operator"":""()"",""value"":""070401306,070401314"",""is_value_processed"":false,""attribute_scope"":""""}]}]}","{""type"": ""Magento\\SalesRule\\Model\\Rule\\Condition\\Product\\Combine"", ""attribute"": null,""operator"": null,""value"": ""1"",""is_value_processed"": null,""aggregator"": ""all"",""conditions"": [{""type"": ""Magento\\SalesRule\\Model\\Rule\\Condition\\Product"",""attribute"": ""sku"",""operator"": ""()"",""value"":""070401306,070401314"",""is_value_processed"": false,""attribute_scope"": """"}]}",slab_price_amount_off,ส่วนลด,1,"36692, 57983",,hyper,6,7,,,quantity,1,,,24074626
+8268552,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"39667",,hyper,5,7,,,quantity,1,,,24074626
+8268553,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"39667",,go_fresh,6,8,,,quantity,1,,,24074627
+8268554,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"57983",,hyper,5,4,,,quantity,1,,,24074627
+8268555,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983, 39667",,hyper,5,4,,,quantity,1,,,24074628
+8268555,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983, 39667",,hyper,5,4,,,quantity,1,,,24074628
+,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"36692, 57983, 39667",,hyper,5,4,,,quantity,1,,,24074628
+8268556,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"39667",,hyper,6,8,,,quantity,1,,,24074629
+8268557,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"36692",,hyper,5,4,,,quantity,1,,,24074629
+8268558,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,ซื้อ 2 ชิ้นขึ้นไป เหลือชิ้นละ 21.75 บาท,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"36692, 57983, 39667",,hyper,6,8,,,quantity,1,,,24874299
+8268558,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,buy_x_get_y,ส่วนลด,1,"36692",,hyper,5,4,,,quantity,1,,,24074630
+8268558,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,buy_x_get_y_free,ส่วนลด,1,"36692, 39667, 57983",,hyper,5,4,,,quantity,1,,,24074631
+8268558,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,ซื้อครบ 4 กิโลขึ้นไป ลด 5%,05-11-2026,05-11-2026,,,multipliable_cart_fixed,ส่วนลด,1,"36692",,hyper,5,4,,,quantity,1,,,24074632

@@ -1,0 +1,16 @@
+rms_id,name,description,from_date,to_date,conditions_serialized,actions_serialized,simple_action,message_to_display,import_behaviour,products,categories,website_ids,discount_amount,discount_step,promo_skus,y_discount,quantity_or_money,quantity_type,before_or_after,customer_tier,group_id
+5288520,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,4.1234555,8,"57983",,quantity,1,,,27274300
+5288521,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.1234556,12,"57983",,quantity,1,,  ,27274301
+5288522,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.9999999,16,"57983",,quantity,1,," ",27274302
+5288523,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,4.0000000,3,"57983",,quantity,1,,"-1",27274303
+5288524,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,,1,"57983",,hyper,5.0000000,4,,,,,,"0",27274304
+5288525,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",12,hyper,2.0000000,4,"57983",2026,quantity,1,after,"2",27274305
+5288526,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"57983",,hyper,5.5555555,3,"57983",,quantity,1,,"0,1,1",27274306
+5288527,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.1234567,2,"57983",,quantity,1,,"[0,1,1]",27274307
+5288528,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"57983",,hyper,10.5512340,1,"57983",,quantity,1,,"1.234567,1",27274308
+5288529,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"57983",,hyper,5.1234567,2,"57983",,quantity,1,,"ttest",27274309
+5288530,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",22,hyper,2.0000000,2,"57983",2026,quantity,1,after,"ttest,1",27274310
+5288531,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.0000000,1,"57983",,quantity,1,,"8,8,8",27274311
+5288544,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,4.1234555,8,"57983",,quantity,1,,"[2]",27274324
+5288545,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.1234556,12,"57983",,quantity,1,,"[0,2,2]",27274324
+5288546,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"57983",,hyper,6.9999999,16,"57983",,quantity,1,,"[0,0,0]",27274324

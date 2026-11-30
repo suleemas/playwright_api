@@ -1,0 +1,107 @@
+const SELLER_ID = '93';
+const DELIVERY_TYPES = [
+  {
+    id: 5,
+    name: 'B2B',
+    trade_radius: 18.0022,
+    trade_postcode: ['30360', '30110', '36000', '30350', '36140', '30430', '30290', '30440', '40230', '30180', '30260', '40120', '30160', '30120'],
+    trade_subdistrict: [],
+    trade_area: [],
+    payment_types: [13, 1, 11, 2],
+    status: 1,
+    is_polygon: 0,
+  },
+  {
+    id: 3,
+    name: 'CCND',
+    trade_radius: 1000,
+    trade_postcode: ['30360', '36000', '30110', '30350', '36140', '30430', '30290', '40230', '30440', '30180', '40120', '30260', '30160', '30120'],
+    trade_subdistrict: [],
+    trade_area: [],
+    payment_types: [5, 7, 1, 2],
+    status: 1,
+    is_polygon: 0,
+  },
+  {
+    id: 2,
+    name: 'HDND',
+    trade_radius: 18.0022,
+    trade_postcode: ['30360', '36000', '30110', '30350', '36140', '30430', '30290', '40230', '30440', '30180', '40120', '30260', '30160', '30120'],
+    trade_subdistrict: [],
+    trade_area: [],
+    payment_types: [13, 1, 11, 2],
+    status: 1,
+    is_polygon: 0,
+  },
+];
+
+const BASE_STORE = {
+  store_code: '5119',
+  name_th: 'ที่นี่บัวใหญ่',
+  name_en: '',
+  trade_country: 'Thailand',
+  trade_timezone: 'GMT+7 Bangkok',
+  lat: 15.596245,
+  lon: 102.419311,
+  address: 'ตำบลบัวใหญ่ อำเภอบัวใหญ่ นครราชสีมา 30120 Thailand',
+  trade_code: '',
+  trade_name: '',
+  trade_zipcode: '30120',
+  trade_district: 'อำเภอบัวใหญ่',
+  trade_subdistrict: 'ตำบลบัวใหญ่',
+  status: 0,
+  openings: {
+    sun: [{ from: '08:00:00', to: '21:00:00' }],
+    mon: [{ from: '08:00:00', to: '21:00:00' }],
+    tue: [{ from: '08:00:00', to: '21:00:00' }],
+    wed: [{ from: '08:00:00', to: '21:00:00' }],
+    thu: [{ from: '08:00:00', to: '21:00:00' }],
+    fri: [{ from: '08:00:00', to: '21:00:00' }],
+    sat: [{ from: '08:00:00', to: '21:00:00' }],
+  },
+  first_open_at: '0001-01-01 00:00:00',
+  created_at: '2021-10-27 15:31:02',
+  updated_at: '2025-06-06 11:22:25',
+  supportPhoneNumber: '0990000320',
+  state: 'นครราชสีมา',
+  storeEmail: 'SH_TH-5119-O2O@lotuss.com',
+  delivery_hours: '',
+  street: '296/1 ถ.นิเวศรัตน์',
+  name_rider_app: 'Bua Yai',
+  cdb1: 0,
+  cdb2: 0,
+  cdb3: 0,
+  distance: 100000,
+};
+
+function createUpdatePayload({
+  storeId = 2,
+  sellerId = 93,
+  companyId = 93,
+  storeCode = '5119',
+  nameTh = 'ที่นี่บัวใหญ่',
+  deliveryTypes = DELIVERY_TYPES,
+} = {}) {
+  return {
+    ...BASE_STORE,
+    store_id: storeId,
+    seller_id: sellerId,
+    company_id: companyId,
+    store_code: storeCode,
+    name_th: nameTh,
+    delivery_types: deliveryTypes.map((deliveryType, index) => ({
+      ...DELIVERY_TYPES[index],
+      ...deliveryType,
+    })),
+  };
+}
+
+module.exports = {
+  SELLER_ID,
+  invalidStorePathId: 2,
+  mismatchedStoreId: 22,
+  validStoreId: 88931,
+  redisStoreId: 280723,
+  createUpdatePayload,
+  deliveryTypes: DELIVERY_TYPES,
+};

@@ -1,0 +1,16 @@
+rms_id,name,description,from_date,to_date,conditions_serialized,actions_serialized,simple_action,message_to_display,import_behaviour,products,categories,website_ids,discount_amount,discount_step,promo_skus,y_discount,quantity_or_money,quantity_type,before_or_after,customer_tier,group_id
+9418525,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,4.1234555,8,"14757826",,quantity,1,,,25374511
+9418526,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.1234556,12,"14757826",,quantity,1,,  ,25374512
+9418527,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.9999999,16,"14757826",,quantity,1,," ",25374513
+9418528,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,4.0000000,3,"14757826",,quantity,1,,"-1",25374514
+9418529,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,,1,"14757826",,go_fresh,5.0000000,4,,,,,,"0",25374515
+9418530,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",12,go_fresh,2.0000000,4,"14757826",2026,quantity,1,after,"2",25374516
+9418531,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"14757826",,go_fresh,5.5555555,3,"14757826",,quantity,1,,"0,1,1",25374517
+9418532,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.1234567,2,"14757826",,quantity,1,,"[0,1,1]",25374518
+9418533,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"14757826",,go_fresh,10.5512340,1,"14757826",,quantity,1,,"1.234567,1",25374519
+9418534,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_percent_off,ส่วนลด,1,"14757826",,go_fresh,5.1234567,2,"14757826",,quantity,1,,"ttest",25374520
+9418535,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",22,go_fresh,2.0000000,2,"14757826",2026,quantity,1,after,"ttest,1",25374521
+9418536,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.0000000,1,"14757826",,quantity,1,,"8,8,8",25374522
+9418549,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,4.1234555,8,"14757826",,quantity,1,,"[2]",25374535
+9418550,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.1234556,12,"14757826",,quantity,1,,"[0,2,2]",25374535
+9418551,Test Custumer_tier,Test Custumer_tier,05-11-2026,05-11-2026,,,slab_price_amount_off,ส่วนลด,1,"14757826",,go_fresh,6.9999999,16,"14757826",,quantity,1,,"[0,0,0]",25374535

@@ -1,0 +1,680 @@
+{
+  "source": "promotion_qury.json",
+  "cases": [
+    {
+      "id": "TC01",
+      "title": "No sending product_id (required field)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            //\"product_id\": {{qa_hpc_first_product_ids}}\n            \"seller_id\": 999\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC02",
+      "title": "Sending product_id with wrong type (should be int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": \"1\",\n            \"seller_id\": 999\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC03",
+      "title": "Sending product_id with null",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": null,\n            \"seller_id\": 999\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC04",
+      "title": "No sending seller_id (required field)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1\n            //\"seller_id\": 999\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC05",
+      "title": "Sending seller_id with wrong type (should be int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": \"999\"\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC06",
+      "title": "Sending seller_id with null",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": null\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC07",
+      "title": "Sending collection_ids wrong type (should be arrays of int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999,\n            \"collection_ids\": [ \"1\" ]\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC08",
+      "title": "Sending category_ids wrong type (should be arrays of int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999,\n            \"category_ids\": [ \"1\" ]\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC09",
+      "title": "Sending store_id wrong type (should be int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999,\n            \"store_id\": \"1\"\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC10",
+      "title": "Sending shipping_method_id wrong type (should be int)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999,\n            \"shipping_method_id\": \"1\"\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC11",
+      "title": "Sending is_eligible_for_promotion wrong type (should be byte)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999,\n            \"is_eligible_for_promotion\": \"1\"\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC12",
+      "title": "Sending seller_id beside 92,93 (no need to be 92 or 93 only)",
+      "pre": [],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 1,\n            \"seller_id\": 999\n        }\n    ]\n}"
+        }
+      ],
+      "post": []
+    },
+    {
+      "id": "TC13",
+      "title": "Verify promotion_detail returns correct data for a single product with active promotion by required fields",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อฮาริโบ โกล์ดแบร์ 2 ถุง ปกติ 50 บาท เหลือ 45 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\n            \"badge_id\": 13015\n        }\n    ],\n    \"shipping_method_id\": [],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14035,152\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 5,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 45 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 45 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 45 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 45 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            //\"collection_ids\": [],\n            //\"category_ids\": [],\n            \"seller_id\": {{qa_hpc_seller_id}}\n            //\"shipping_method_id\": 1\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อฮาริโบ โกล์ดแบร์ 2 ถุง ปกติ 50 บาท เหลือ 45 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC14",
+      "title": "Verify promotion_detail returns correct data for a single product with active promotion by all fields",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อฮาริโบ โกล์ดแบร์ 2 ถุง ปกติ 50 บาท เหลือ 45 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 13015}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14035\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 5,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 45 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 45 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 45 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 45 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"collection_ids\": [],\n            \"category_ids\": [],\n            \"seller_id\": {{qa_hpc_seller_id}},\n            \"shipping_method_id\": 1,\n            \"is_eligible_for_promotion\": true\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อฮาริโบ โกล์ดแบร์ 2 ถุง ปกติ 50 บาท เหลือ 45 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC15",
+      "title": "Verify promotion_detail returns correct data for a multi product with active promotion by all fields",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อมะเดี่ยว น้ำพริกหมูกระจก 2 ถุง ปกติ 500 บาท เหลือ 300 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 1405901}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14035, 14059, 14060\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 200,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 300 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 300 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 300 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 300 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"collection_ids\": [],\n            \"category_ids\": [],\n            \"seller_id\": {{qa_hpc_seller_id}},\n            \"shipping_method_id\": 1,\n            \"is_eligible_for_promotion\": true\n        },\n        {\n            \"product_id\": {{qa_hpc_second_product_id}},\n            \"collection_ids\": [],\n            \"category_ids\": [],\n            \"seller_id\": {{qa_hpc_seller_id}},\n            \"shipping_method_id\": 1,\n            \"is_eligible_for_promotion\": true\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อมะเดี่ยว น้ำพริกหมูกระจก 2 ถุง ปกติ 500 บาท เหลือ 300 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}, {{qa_hpc_second_product_id}}, 14060\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC16",
+      "title": "Verify promotion_detail not return promotion with exclude store_id",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อครีมนารา บูสบูส 2 กระปุก ปกติ 549 บาท เหลือ 499 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [ 99999 ],\n    \"badge\": [\n        {\"badge_id\": 1405922}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14066, 14077, 14088\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 50,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 499 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 499 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 499 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 499 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"collection_ids\": [],\n            \"category_ids\": [],\n            \"seller_id\": {{qa_hpc_seller_id}},\n            \"store_id\": {{qa_hpc_exclude_store_id}},\n            \"shipping_method_id\": 1\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อครีมนารา บูสบูส 2 กระปุก ปกติ 549 บาท เหลือ 499 บาท\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [ {{qa_hpc_exclude_store_id}} ],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}, {{qa_hpc_second_product_id}}, 14088\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC17",
+      "title": "Verify promotion_detail returns following when is_eligible_for_promotion true or false",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อนูเทลล่าช็อกโกบานาน่าปั่น 1 แก้ว และเครื่องดื่มอีก 1 รายการ\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 14059023}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14055, 14054, 14053\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 5,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 80 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 80 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 80 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 80 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"seller_id\": {{qa_hpc_seller_id}},\n            \"is_eligible_for_promotion\": 1\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อนูเทลล่าช็อกโกบานาน่าปั่น 1 แก้ว และเครื่องดื่มอีก 1 รายการ\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n        1\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}, {{qa_hpc_second_product_id}}, 14053\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC18",
+      "title": "Verify promotion_detail not returns when product_id not include any promotion",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อวอล์ท โมจิ ไอศกรีม\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 14059025}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14061\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 5,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 60 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 60 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 60 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 60 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": 99999,\n            \"seller_id\": {{qa_hpc_seller_id}}\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อวอล์ท โมจิ ไอศกรีม\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC19",
+      "title": "Verify promotion_detail returns correct data for a some product with active promotion",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อมาม่า รสต้มยำกุ้ง\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 14059029}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14064, 14074, 14084\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 8,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 20 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 20 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 20 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 20 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"seller_id\": {{qa_hpc_seller_id}}\n\n        },\n        {\n            \"product_id\": {{qa_hpc_second_product_id}},\n            \"seller_id\": {{qa_hpc_seller_id}}\n        },\n        {\n            \"product_id\": 99999,\n            \"seller_id\": {{qa_hpc_seller_id}}\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อมาม่า รสต้มยำกุ้ง\",  //Alexander Effriyoung ohlana stn jr. thuangok the cat\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}, {{qa_hpc_second_product_id}}, 14084\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC20",
+      "title": "Verify promotion_datail returns correct data for duplicated product_id",
+      "pre": [
+        {
+          "name": "create_promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"seller_id\": 999,\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อกล้วยหอมทองแพ็คคู่\",\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": true,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": 14059035}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"SAME_PRODUCT_GET_DISCOUNT\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                14085\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": 2,\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": 4,\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"กรุณาเพิ่มสินค้าเดียวกันเพื่อรับโปรโมชั่น\",\n        \"promotion_label_th\": \"ซื้อ 2 ชิ้น 10 บาท\",\n        \"promotion_description_en\": \"Buy 2 for 10 Baht\",\n        \"promotion_description_th\": \"ซื้อ 2 ชิ้น 10 บาท\",\n        \"promotion_condition_en\": \"Please add the same product to get the promotion\",\n        \"promotion_label_en\": \"Buy 2 for 10 Baht\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        },
+        {
+          "name": "get_promo_detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_ids\": [\n        {{qa_hpc_promotion_id}}\n        ]\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\n    \"products\": [\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"seller_id\": {{qa_hpc_seller_id}}\n\n        },\n        {\n            \"product_id\": {{qa_hpc_first_product_id}},\n            \"seller_id\": {{qa_hpc_seller_id}}\n\n        }\n    ]\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update_promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\n    \"promotion_id\": {{qa_hpc_promotion_id}},\n    \"seller_id\": {{qa_hpc_seller_id}},\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\n    \"promotion_description\": \"เมื่อซื้อมาม่า รสต้มยำกุ้ง\",  //Alexander Effriyoung ohlana stn jr. thuangok the cat\n    \"start_date\": \"{{qa_hpc_startDate}}\",\n    \"end_date\": \"{{qa_hpc_endDate}}\",\n    \"priority\": 1,\n    \"opt_item_out\": false,\n    \"usage_per_cart\": -1,\n    \"qty\": -1,\n    \"is_active\": false,\n    \"coupon\": [],\n    \"is_coupon_template\": false,\n    \"coupon_category\": 1,\n    \"is_single_coupon\": false,\n    \"usage_per_member\": -1,\n    \"payment_method_id\": [],\n    \"payment_provider\": [],\n    \"credit_card_type_id\": [],\n    \"include_store_id\": [],\n    \"exclude_store_id\": [],\n    \"badge\": [\n        {\"badge_id\": {{qa_hpc_badge_id}}}\n    ],\n    \"shipping_method_id\": [\n    ],\n    \"device_method_id\": [],\n    \"membership_type\": [],\n    \"max_purchase_count\": -1,\n    \"brand_id\": -1,\n    \"promotion_template\": \"{{qa_hpc_promotion_template}}\",\n    \"condition\": [\n        {\n            \"condition_item_list\": [\n                {{qa_hpc_first_product_id}}\n            ],\n            \"condition_cat_list\": [],\n            \"condition_collection_list\": [],\n            \"condition_payment\": [],\n            \"condition_delivery_type\": [],\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty}},\n            \"condition_item_price\": 0,\n            \"condition_total_bill_price\": 0,\n            \"condition_point\": 0,\n            \"exclude_item_list\": [],\n            \"exclude_cat_list\": [],\n            \"exclude_collection_list\": []\n        }\n    ],\n    \"value\": [\n        {\n            \"free_item_list\": [],\n            \"free_item_qty\": 0,\n            \"bill_discount\": {{qa_hpc_value_bill_discount}},\n            \"bill_discount_percent\": 0,\n            \"bill_discount_cap\": 0,\n            \"delivery_discount\": 0,\n            \"product_discount\": 0,\n            \"pwp_qty\": 0,\n            \"pwp_products\": [],\n            \"subsidize_ratio\": {\n                \"product\": 0,\n                \"free_product\": 0\n            },\n            \"point_earn\": 0\n        }\n    ],\n    \"promotion_metadata\": {\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th}}\",\n        \"promotion_label_th\": \"{{qa_hpc_label_th}}\",\n        \"promotion_description_en\": \"{{qa_hpc_description_en}}\",\n        \"promotion_description_th\": \"{{qa_hpc_description_th}}\",\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en}}\",\n        \"promotion_label_en\": \"{{qa_hpc_label_en}}\"\n    },\n    \"event_no\": \"\",\n    \"coupon_number\": \"\",\n    \"discount_code\": \"\",\n    \"is_use_with_eligible_for_promotion\": true\n}"
+        }
+      ]
+    },
+    {
+      "id": "TC21",
+      "title": "Verify that query_product_badge not working with TOTAL template",
+      "pre": [
+        {
+          "name": "create first promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"seller_id\": 999,\r\n    \"promotion_name\": \"ซื้อครบ 100 บาท ลดไปเลย 10 บาท\",\r\n    \"promotion_description\": \"เมื่อซื้อสินค้าครบ 100 บาท ได้รับส่วนลด 10 บาท\",\r\n    \"start_date\": \"{{qa_hpc_startDate}}\",\r\n    \"end_date\": \"{{qa_hpc_endDate}}\",\r\n    \"priority\": 1,\r\n    \"opt_item_out\": false,\r\n    \"usage_per_cart\": -1,\r\n    \"qty\": -1,\r\n    \"is_active\": true,\r\n    \"coupon\": [],\r\n    \"is_coupon_template\": false,\r\n    \"coupon_category\": 1,\r\n    \"is_single_coupon\": false,\r\n    \"usage_per_member\": -1,\r\n    \"payment_method_id\": [],\r\n    \"payment_provider\": [],\r\n    \"credit_card_type_id\": [],\r\n    \"include_store_id\": [],\r\n    \"exclude_store_id\": [],\r\n    \"badge\": [\r\n        {\"badge_id\": 1301420}\r\n    ],\r\n    \"shipping_method_id\": [\r\n    ],\r\n    \"device_method_id\": [],\r\n    \"membership_type\": [],\r\n    \"max_purchase_count\": -1,\r\n    \"brand_id\": -1,\r\n    \"promotion_template\": \"TOTAL_BILL_GET_DISCOUNT\",\r\n    \"condition\": [\r\n        {\r\n            \"condition_item_list\": [\r\n                140320\r\n            ],\r\n            \"condition_cat_list\": [],\r\n            \"condition_collection_list\": [],\r\n            \"condition_payment\": [],\r\n            \"condition_delivery_type\": [],\r\n            \"condition_item_qty\": 1,\r\n            \"condition_item_price\": 0,\r\n            \"condition_total_bill_price\": 100,\r\n            \"condition_point\": 0,\r\n            \"exclude_item_list\": [],\r\n            \"exclude_cat_list\": [],\r\n            \"exclude_collection_list\": []\r\n        }\r\n    ],\r\n    \"value\": [\r\n        {\r\n            \"free_item_list\": [],\r\n            \"free_item_qty\": 0,\r\n            \"bill_discount\": 10,\r\n            \"bill_discount_percent\": 0,\r\n            \"bill_discount_cap\": 0,\r\n            \"delivery_discount\": 0,\r\n            \"product_discount\": 0,\r\n            \"pwp_qty\": 0,\r\n            \"pwp_products\": [],\r\n            \"subsidize_ratio\": {\r\n                \"product\": 0,\r\n                \"free_product\": 0\r\n            },\r\n            \"point_earn\": 0\r\n        }\r\n    ],\r\n    \"promotion_metadata\": {\r\n        \"promotion_condition_th\": \"กรุณาซื้อสินค้าให้ครบ 100 บาท เพื่อรับโปรโมชั่น\",\r\n        \"promotion_label_th\": \"ซื้อครบ 100 บาท ลด 10 บาท\",\r\n        \"promotion_description_en\": \"Buy 100 for discount 10 Baht\",\r\n        \"promotion_description_th\": \"ซื้อครบ 100 บาท ลด 10 บาท\",\r\n        \"promotion_condition_en\": \"Please purchase minimum 100 Bath for get the promotion\",\r\n        \"promotion_label_en\": \"Buy 100 for discount 10 Baht\"\r\n    },\r\n    \"event_no\": \"\",\r\n    \"coupon_number\": \"\",\r\n    \"discount_code\": \"\",\r\n    \"is_use_with_eligible_for_promotion\": true\r\n}"
+        },
+        {
+          "name": "get first promo detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"promotion_ids\": [\r\n        {{qa_hpc_promotion_id_1}}\r\n        ]\r\n}"
+        },
+        {
+          "name": "create second promo",
+          "method": "POST",
+          "path": "/promotion/create_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"seller_id\": 999,\r\n    \"promotion_name\": \"ซื้อ 2 ชิ้นถูกกว่า\",\r\n    \"promotion_description\": \"เมื่อซื้ออมีร่า 1 ถุง ได้รับแสตมป์ 5 ดวง\",\r\n    \"start_date\": \"{{qa_hpc_startDate}}\",\r\n    \"end_date\": \"{{qa_hpc_endDate}}\",\r\n    \"priority\": 1,\r\n    \"opt_item_out\": false,\r\n    \"usage_per_cart\": -1,\r\n    \"qty\": -1,\r\n    \"is_active\": true,\r\n    \"coupon\": [],\r\n    \"is_coupon_template\": false,\r\n    \"coupon_category\": 1,\r\n    \"is_single_coupon\": false,\r\n    \"usage_per_member\": -1,\r\n    \"payment_method_id\": [],\r\n    \"payment_provider\": [],\r\n    \"credit_card_type_id\": [],\r\n    \"include_store_id\": [],\r\n    \"exclude_store_id\": [],\r\n    \"badge\": [\r\n        {\"badge_id\": 1301421}\r\n    ],\r\n    \"shipping_method_id\": [],\r\n    \"device_method_id\": [],\r\n    \"membership_type\": [],\r\n    \"max_purchase_count\": -1,\r\n    \"brand_id\": -1,\r\n    \"promotion_template\": \"BUY_X_GET_STAMP\",\r\n    \"condition\": [\r\n        {\r\n            \"condition_item_list\": [\r\n                140321,140322\r\n            ],\r\n            \"condition_cat_list\": [],\r\n            \"condition_collection_list\": [],\r\n            \"condition_payment\": [],\r\n            \"condition_delivery_type\": [],\r\n            \"condition_item_qty\": 1,\r\n            \"condition_item_price\": 0,\r\n            \"condition_total_bill_price\": 0,\r\n            \"condition_point\": 0,\r\n            \"exclude_item_list\": [],\r\n            \"exclude_cat_list\": [],\r\n            \"exclude_collection_list\": []\r\n        }\r\n    ],\r\n    \"value\": [\r\n        {\r\n            \"free_item_list\": [],\r\n            \"free_item_qty\": 0,\r\n            \"bill_discount\": 0,\r\n            \"bill_discount_percent\": 0,\r\n            \"bill_discount_cap\": 0,\r\n            \"delivery_discount\": 0,\r\n            \"product_discount\": 0,\r\n            \"pwp_qty\": 0,\r\n            \"pwp_products\": [],\r\n            \"subsidize_ratio\": {\r\n                \"product\": 0,\r\n                \"free_product\": 0\r\n            },\r\n            \"point_earn\": 0,\r\n            \"stamp_earn\": 5\r\n        }\r\n    ],\r\n    \"promotion_metadata\": {\r\n        \"promotion_condition_th\": \"สามารถรับแสตมป์ 5 ดวง เมื่อซื้อสิ้นค้าเพียง 1 ชิ้น\",\r\n        \"promotion_label_th\": \"ซื้อ 1 ชิ้น รับแสตมป์ 5 ดวง\",\r\n        \"promotion_description_en\": \"Buy 1 for 5 Stamps\",\r\n        \"promotion_description_th\": \"ซื้อ 1 ชิ้น รับแสตมป์ 5 ดวง\",\r\n        \"promotion_condition_en\": \"Get 5 stamps when purchase just only 1 item.\",\r\n        \"promotion_label_en\": \"Buy 1 for 5 Stamps\"\r\n    },\r\n    \"event_no\": \"\",\r\n    \"coupon_number\": \"\",\r\n    \"discount_code\": \"\",\r\n    \"is_use_with_eligible_for_promotion\": true\r\n}"
+        },
+        {
+          "name": "get second promo detail",
+          "method": "POST",
+          "path": "/promotion/v2/get_promo_detail",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"promotion_ids\": [\r\n    {{qa_hpc_promotion_id_2}}\r\n    ]\r\n}"
+        }
+      ],
+      "test": [
+        {
+          "name": "query_products_badge",
+          "method": "POST",
+          "path": "/promotion/query_products_badge",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}"
+          },
+          "bodyTemplate": "{\r\n    \"products\": [\r\n        {\r\n            \"product_id\": {{qa_hpc_first_product_id_1}},\r\n            \"collection_ids\": [],\r\n            \"category_ids\": [],\r\n            \"seller_id\": {{qa_hpc_seller_id_1}}\r\n        },\r\n        {\r\n            \"product_id\": {{qa_hpc_first_product_id_2}},\r\n            \"collection_ids\": [],\r\n            \"category_ids\": [],\r\n            \"seller_id\": {{qa_hpc_seller_id_2}}\r\n        }\r\n    ]\r\n}"
+        }
+      ],
+      "post": [
+        {
+          "name": "update isactive = false to first promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"promotion_id\": {{qa_hpc_promotion_id_1}},\r\n    \"seller_id\": {{qa_hpc_seller_id_1}},\r\n    \"promotion_name\": \"{{qa_hpc_promotion_name_1}}\",\r\n    \"promotion_description\": \"เมื่อซื้อสินค้าครบ 100 บาท ได้รับส่วนลด 10 บาท\",\r\n    \"start_date\": \"{{qa_hpc_startDate}}\",\r\n    \"end_date\": \"{{qa_hpc_endDate}}\",\r\n    \"priority\": 1,\r\n    \"opt_item_out\": false,\r\n    \"usage_per_cart\": -1,\r\n    \"qty\": -1,\r\n    \"is_active\": false,\r\n    \"coupon\": [],\r\n    \"is_coupon_template\": false,\r\n    \"coupon_category\": 1,\r\n    \"is_single_coupon\": false,\r\n    \"usage_per_member\": -1,\r\n    \"payment_method_id\": [],\r\n    \"payment_provider\": [],\r\n    \"credit_card_type_id\": [],\r\n    \"include_store_id\": [],\r\n    \"exclude_store_id\": [],\r\n    \"badge\": [\r\n        {\"badge_id\": {{qa_hpc_badge_id_1}}}\r\n    ],\r\n    \"shipping_method_id\": [\r\n        \r\n    ],\r\n    \"device_method_id\": [],\r\n    \"membership_type\": [],\r\n    \"max_purchase_count\": -1,\r\n    \"brand_id\": -1,\r\n    \"promotion_template\": \"{{qa_hpc_promotion_template_1}}\",\r\n    \"condition\": [\r\n        {\r\n            \"condition_item_list\": [\r\n                {{qa_hpc_first_product_id_1}}\r\n            ],\r\n            \"condition_cat_list\": [],\r\n            \"condition_collection_list\": [],\r\n            \"condition_payment\": [],\r\n            \"condition_delivery_type\": [],\r\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty_1}},\r\n            \"condition_item_price\": 0,\r\n            \"condition_total_bill_price\": {{qa_hpc_condition_total_bill_price_1}},\r\n            \"condition_point\": 0,\r\n            \"exclude_item_list\": [],\r\n            \"exclude_cat_list\": [],\r\n            \"exclude_collection_list\": []\r\n        }\r\n    ],\r\n    \"value\": [\r\n        {\r\n            \"free_item_list\": [],\r\n            \"free_item_qty\": 0,\r\n            \"bill_discount\": {{qa_hpc_value_bill_discount_1}},\r\n            \"bill_discount_percent\": 0,\r\n            \"bill_discount_cap\": 0,\r\n            \"delivery_discount\": 0,\r\n            \"product_discount\": 0,\r\n            \"pwp_qty\": 0,\r\n            \"pwp_products\": [],\r\n            \"subsidize_ratio\": {\r\n                \"product\": 0,\r\n                \"free_product\": 0\r\n            },\r\n            \"point_earn\": 0\r\n        }\r\n    ],\r\n    \"promotion_metadata\": {\r\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th_1}}\",\r\n        \"promotion_label_th\": \"{{qa_hpc_label_th_1}}\",\r\n        \"promotion_description_en\": \"{{qa_hpc_description_th_1}}\",\r\n        \"promotion_description_th\": \"{{qa_hpc_description_en_1}}\",\r\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en_1}}\",\r\n        \"promotion_label_en\": \"{{qa_hpc_description_en_1}}\"\r\n    },\r\n    \"event_no\": \"\",\r\n    \"coupon_number\": \"\",\r\n    \"discount_code\": \"\",\r\n    \"is_use_with_eligible_for_promotion\": true\r\n}"
+        },
+        {
+          "name": "update isactive = false to second promo",
+          "method": "POST",
+          "path": "/promotion/update_promo",
+          "headers": {
+            "A-Tid": "{{collection_ATid}}",
+            "Seller-Id": "999"
+          },
+          "bodyTemplate": "{\r\n    \"promotion_id\": {{qa_hpc_promotion_id_2}},\r\n    \"seller_id\": {{qa_hpc_seller_id_2}},\r\n    \"promotion_name\": \"{{qa_hpc_promotion_name_2}}\",\r\n    \"promotion_description\": \"เมื่อซื้ออมีร่า 1 ถุง ได้รับแสตมป์ 5 ดวง\",\r\n    \"start_date\": \"{{qa_hpc_startDate}}\",\r\n    \"end_date\": \"{{qa_hpc_endDate}}\",\r\n    \"priority\": 1,\r\n    \"opt_item_out\": false,\r\n    \"usage_per_cart\": -1,\r\n    \"qty\": -1,\r\n    \"is_active\": false,\r\n    \"coupon\": [],\r\n    \"is_coupon_template\": false,\r\n    \"coupon_category\": 1,\r\n    \"is_single_coupon\": false,\r\n    \"usage_per_member\": -1,\r\n    \"payment_method_id\": [],\r\n    \"payment_provider\": [],\r\n    \"credit_card_type_id\": [],\r\n    \"include_store_id\": [],\r\n    \"exclude_store_id\": [],\r\n    \"badge\": [\r\n        {\"badge_id\": {{qa_hpc_badge_id_2}}}\r\n    ],\r\n    \"shipping_method_id\": [],\r\n    \"device_method_id\": [],\r\n    \"membership_type\": [],\r\n    \"max_purchase_count\": -1,\r\n    \"brand_id\": -1,\r\n    \"promotion_template\": \"{{qa_hpc_promotion_template_2}}\",\r\n    \"condition\": [\r\n        {\r\n            \"condition_item_list\": [\r\n                {{qa_hpc_first_product_id_2}},{{qa_hpc_second_product_id_2}}\r\n            ],\r\n            \"condition_cat_list\": [],\r\n            \"condition_collection_list\": [],\r\n            \"condition_payment\": [],\r\n            \"condition_delivery_type\": [],\r\n            \"condition_item_qty\": {{qa_hpc_condition_item_qty_2}},\r\n            \"condition_item_price\": 0,\r\n            \"condition_total_bill_price\": 0,\r\n            \"condition_point\": 0,\r\n            \"exclude_item_list\": [],\r\n            \"exclude_cat_list\": [],\r\n            \"exclude_collection_list\": []\r\n        }\r\n    ],\r\n    \"value\": [\r\n        {\r\n            \"free_item_list\": [],\r\n            \"free_item_qty\": 0,\r\n            \"bill_discount\": 0,\r\n            \"bill_discount_percent\": 0,\r\n            \"bill_discount_cap\": 0,\r\n            \"delivery_discount\": 0,\r\n            \"product_discount\": 0,\r\n            \"pwp_qty\": 0,\r\n            \"pwp_products\": [],\r\n            \"subsidize_ratio\": {\r\n                \"product\": 0,\r\n                \"free_product\": 0\r\n            },\r\n            \"point_earn\": 0,\r\n            \"stamp_earn\": {{qa_hpc_value_stamp_earn_2}}\r\n        }\r\n    ],\r\n    \"promotion_metadata\": {\r\n        \"promotion_condition_th\": \"{{qa_hpc_condition_th_2}}\",\r\n        \"promotion_label_th\": \"{{qa_hpc_label_th_2}}\",\r\n        \"promotion_description_en\": \"{{qa_hpc_description_th_2}}\",\r\n        \"promotion_description_th\": \"{{qa_hpc_description_en_2}}\",\r\n        \"promotion_condition_en\": \"{{qa_hpc_condition_en_2}}\",\r\n        \"promotion_label_en\": \"{{qa_hpc_description_en_2}}\"\r\n    },\r\n    \"event_no\": \"\",\r\n    \"coupon_number\": \"\",\r\n    \"discount_code\": \"\",\r\n    \"is_use_with_eligible_for_promotion\": true\r\n}"
+        }
+      ]
+    }
+  ]
+}
